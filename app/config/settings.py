@@ -1,8 +1,6 @@
 """Application settings management."""
 
-from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 from pydantic_settings import BaseSettings
 from pydantic import Field
 
@@ -24,7 +22,7 @@ class Settings(BaseSettings):
     # AI Settings
     yolo_model: str = "yolov8m.pt"
     confidence_threshold: float = 0.5
-    device: str = "cuda"  # or "cpu"
+    device: str = "cpu"  # Default to CPU for compatibility
 
     # UI Settings
     theme: str = "dark"
@@ -33,12 +31,17 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
+        extra = "ignore"
 
-    def __post_init__(self) -> None:
-        """Create necessary directories."""
+    def model_post_init(self, __context) -> None:
+        """Create necessary directories after model initialization."""
         for directory in [self.models_dir, self.output_dir, self.cache_dir, self.assets_dir]:
             directory.mkdir(parents=True, exist_ok=True)
 
 
 # Global settings instance
-settings = Settings()
+try:
+    settings = Settings()
+except Exception as e:
+    print(f"Warning: Could not load settings: {e}")
+    settings = Settings(_env_file=None)

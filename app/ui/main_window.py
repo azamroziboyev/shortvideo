@@ -3,9 +3,13 @@
 from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QLabel
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
-from app.utils.logger import get_logger
 
-logger = get_logger(__name__)
+try:
+    from app.utils.logger import get_logger
+    logger = get_logger(__name__)
+except Exception as e:
+    print(f"Warning: Logger initialization failed: {e}")
+    logger = None
 
 
 class MainWindow(QMainWindow):
@@ -17,7 +21,8 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("AI Football Shorts Editor")
         self.setGeometry(100, 100, 1400, 900)
         self.init_ui()
-        logger.info("Main window initialized")
+        if logger:
+            logger.info("Main window initialized")
 
     def init_ui(self) -> None:
         """Initialize UI components."""
@@ -60,6 +65,10 @@ class MainWindow(QMainWindow):
             color: #ffffff;
         }
         QLabel {
+            color: #ffffff;
+        }
+        QWidget {
+            background-color: #1e1e1e;
             color: #ffffff;
         }
         """
