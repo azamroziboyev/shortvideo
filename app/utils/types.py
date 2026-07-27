@@ -1,10 +1,10 @@
 """Type definitions and dataclasses."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Tuple, List, Optional, Dict, Any
 import numpy as np
 
-# Type aliases
+# Type aliases (Python 3.12+ compatible)
 Frame = np.ndarray  # BGR frame (H, W, 3)
 Coordinate = Tuple[int, int]  # (x, y)
 BBox = Tuple[int, int, int, int]  # (x1, y1, x2, y2)
@@ -63,8 +63,4 @@ class EffectConfig:
     intensity: float = 1.0
     start_frame: int = 0
     end_frame: Optional[int] = None
-    params: Dict[str, Any] = None
-
-    def __post_init__(self) -> None:
-        if self.params is None:
-            self.params = {}
+    params: Dict[str, Any] = field(default_factory=dict)
