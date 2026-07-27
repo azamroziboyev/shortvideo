@@ -1,0 +1,49 @@
+# Core Dependencies
+Python==3.12
+
+# UI Framework
+PySide6==6.7.0
+
+# Computer Vision & AI
+opencv-python==4.8.1.78
+ultralytics==8.1.0
+bytetrack==0.3.2
+
+# Video Processing
+moviepy==1.0.3
+ffmpeg-python==0.2.1
+numpy==1.24.3
+
+# Audio & Speech
+openai-whisper==20231117
+scipy==1.11.4
+librosa==0.10.0
+
+# Data & ML
+torch==2.1.0
+torchvision==0.16.0
+scipy==1.11.4
+
+# Utilities
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+Pillow==10.1.0
+
+# Logging & Monitoring
+loguru==0.7.2
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-asyncio==0.23.1
+
+# Code Quality
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1
+isort==5.13.2
+
+# Development
+ipython==8.18.1
+ipdb==0.13.13
